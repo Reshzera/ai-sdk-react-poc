@@ -1,0 +1,328 @@
+.cp-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  min-height: 100svh;
+}
+
+.cp-intro {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(252, 109, 56, 0.24), transparent 30%),
+    linear-gradient(145deg, #1f2a21 0%, #0e1713 58%, #07100c 100%);
+  color: #f7f1df;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(28px, 6vw, 76px);
+  position: relative;
+}
+
+.cp-intro::after {
+  background-image: linear-gradient(rgba(247, 241, 223, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 241, 223, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  content: '';
+  inset: 0;
+  mask-image: linear-gradient(135deg, black, transparent 68%);
+  pointer-events: none;
+  position: absolute;
+}
+
+.cp-intro > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cp-kicker {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.cp-intro h1,
+.cp-panel h2 {
+  font-family: var(--heading);
+  margin: 0;
+}
+
+.cp-intro h1 {
+  color: #fff8e6;
+  font-size: clamp(44px, 6vw, 86px);
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+  max-width: 760px;
+}
+
+.cp-panel h2 {
+  color: var(--text-strong);
+  font-size: clamp(28px, 3vw, 46px);
+  letter-spacing: -0.05em;
+}
+
+.cp-lede {
+  color: rgba(247, 241, 223, 0.78);
+  font-size: clamp(17px, 1.8vw, 22px);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 660px;
+}
+
+.cp-chat-id {
+  align-items: flex-start;
+  background: rgba(255, 248, 230, 0.08);
+  border: 1px solid rgba(255, 248, 230, 0.18);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  width: min(100%, 560px);
+}
+
+.cp-chat-id span,
+.cp-composer-actions span {
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.cp-chat-id code {
+  color: #fff8e6;
+  font-family: var(--mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.cp-prompts {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.cp-prompt-button,
+.cp-ghost-button,
+.cp-stop-button,
+.cp-send-button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cp-prompt-button:disabled,
+.cp-send-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cp-prompt-button {
+  background: rgba(255, 248, 230, 0.09);
+  border: 1px solid rgba(255, 248, 230, 0.16);
+  border-radius: 999px;
+  color: #fff8e6;
+  padding: 12px 16px;
+  text-align: left;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.cp-prompt-button:hover:not(:disabled) {
+  background: rgba(255, 248, 230, 0.16);
+  transform: translateX(6px);
+}
+
+.cp-panel {
+  background: var(--surface);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-height: 100svh;
+  padding: clamp(18px, 4vw, 42px);
+}
+
+.cp-header {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 22px;
+}
+
+.cp-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.cp-ghost-button {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-strong);
+  padding: 10px 14px;
+}
+
+.cp-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 28px 4px;
+}
+
+.cp-empty {
+  align-items: center;
+  border: 1px dashed var(--border);
+  border-radius: 30px;
+  color: var(--text-muted);
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  margin: auto;
+  max-width: 380px;
+  padding: 42px;
+  text-align: center;
+}
+
+.cp-empty p,
+.cp-error-banner {
+  margin: 0;
+}
+
+.cp-empty-icon {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 50%;
+  color: #22140d;
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 28px;
+  height: 62px;
+  justify-content: center;
+  width: 62px;
+}
+
+.cp-message {
+  display: grid;
+  gap: 8px;
+  max-width: min(82%, 760px);
+}
+
+.cp-message-user {
+  align-self: flex-end;
+}
+
+.cp-message-assistant {
+  align-self: flex-start;
+}
+
+.cp-message-role {
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.cp-message-user .cp-message-role {
+  text-align: right;
+}
+
+.cp-message-body {
+  background: #fff8e6;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(20, 28, 21, 0.07);
+  color: var(--text-strong);
+  line-height: 1.55;
+  padding: 16px 18px;
+  white-space: pre-wrap;
+}
+
+.cp-message-user .cp-message-body {
+  background: #223527;
+  border-color: #223527;
+  color: #fff8e6;
+}
+
+.cp-message-pending .cp-message-body,
+.cp-muted {
+  color: var(--text-muted);
+}
+
+.cp-tool-pill {
+  background: rgba(252, 109, 56, 0.14);
+  border-radius: 999px;
+  color: #9a3c18;
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 12px;
+  margin: 10px 6px 0 0;
+  padding: 5px 9px;
+}
+
+.cp-error-banner {
+  background: #ffe8df;
+  border: 1px solid #f5b49f;
+  border-radius: 18px;
+  color: #8f3011;
+  padding: 12px 14px;
+}
+
+.cp-composer {
+  background: #fffdf4;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(20, 28, 21, 0.1);
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.cp-composer textarea {
+  background: transparent;
+  border: 0;
+  color: var(--text-strong);
+  font: inherit;
+  min-height: 84px;
+  outline: none;
+  resize: vertical;
+}
+
+.cp-composer-actions {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cp-stop-button,
+.cp-send-button {
+  background: var(--accent);
+  border-radius: 999px;
+  color: #22140d;
+  font-weight: 800;
+  padding: 11px 18px;
+}
+
+.cp-stop-button {
+  background: #223527;
+  color: #fff8e6;
+}
+
+@media (max-width: 900px) {
+  .cp-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-intro,
+  .cp-panel {
+    min-height: auto;
+  }
+
+  .cp-message {
+    max-width: 94%;
+  }
+}

@@ -1,0 +1,33 @@
+:root {
+  --accent: #fc6d38;
+  --border: #ded6c2;
+  --surface: #f4ecd8;
+  --text-muted: #817765;
+  --text-soft: rgba(247, 241, 223, 0.58);
+  --text-strong: #182017;
+  --sans: Avenir Next, Avenir, Candara, Trebuchet MS, sans-serif;
+  --heading: Didot, Bodoni 72, Georgia, serif;
+  --mono: SFMono-Regular, Consolas, Liberation Mono, monospace;
+
+  color: var(--text-strong);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-synthesis: none;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+#root {
+  min-height: 100svh;
+}
